@@ -1,0 +1,30 @@
+<IfModule mod_rewrite.c>
+
+    Content-Security-Policy: default-src 'self' 'unsafe-inline'; \
+    script-src 'self'; script-src-elem 'self'; \
+    script-src-attr 'unsafe-inline'; style-src 'self'; style-src-elem 'self'; \
+    style-src-attr 'unsafe-inline'; img-src 'none'; font-src 'self'; \
+    connect-src 'none'; media-src 'none'; object-src 'none'; \
+    prefetch-src 'self'; child-src 'none'; frame-src 'none'; \
+    worker-src 'none'; frame-ancestors 'none'; form-action 'none'; disown-opener
+
+    <IfModule mod_negotiation.c>
+        Options -MultiViews -Indexes
+    </IfModule>
+
+    RewriteEngine On
+
+    # Handle Authorization Header
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Redirect Trailing Slashes If Not A Folder...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} (.+)/$
+    RewriteRule ^ %1 [L,R=301]
+
+    # Handle Front Controller...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L]
+</IfModule>
